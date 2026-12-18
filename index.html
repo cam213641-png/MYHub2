@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>मेरा हब</title>
+<meta name="claude:search" content="मोबाइल ऐप जैसा डैशबोर्ड: होम, प्रोफाइल, AI चैट, चमकदार कैलेंडर स्टिकर के साथ, QR कोड, काँच जैसे फोल्डर, घूमती CD वाला म्यूज़िक प्लेयर और तैरता वीडियो। लिक्विड ग्लास स्विच, स्किउमॉर्फिक नॉब, अपनी फोटो और लेआउट बदल सकते हैं।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1fa;--card:#fff;--ink:#1b2340;--mut:#6b7392;--ac:#2f6bff;--gl:#2f6bffaa;--mc:#ee7a1a;--sh:6px 6px 16px #c9cddc,-6px -6px 16px #fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#12152a;--card:#1d2140;--ink:#eef1ff;--mut:#98a0c8;--sh:6px 6px 16px #0b0d1c,-4px -4px 12px #232850}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 "Noto Sans Devanagari",system-ui,sans-serif;display:flex;flex-direction:column}
+#top{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-weight:700}
+#top button{border:0;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:var(--sh)}.edit #ed{background:var(--ac);color:#fff;box-shadow:0 0 14px var(--gl)}
+main{flex:1;overflow:auto;padding:4px 14px 160px;max-width:560px;width:100%;margin:auto}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border-radius:24px;padding:14px;margin-bottom:14px;box-shadow:var(--sh)}
+h2{margin:0 0 8px;font-size:16px}.mut{color:var(--mut);font-size:13px}
+.blk{position:relative;margin-bottom:14px}
+.mv{display:none;position:absolute;top:8px;left:8px;z-index:6;gap:4px}.edit .mv{display:flex}
+.mv button,.cam{border:0;border-radius:99px;background:#000b;color:#fff;width:32px;height:32px;cursor:pointer;font-size:14px}
+.cam{position:absolute;right:10px;bottom:10px;z-index:5;box-shadow:0 0 12px var(--gl)}
+.ph{background-size:cover;background-position:center}
+.edit [data-t]{outline:1px dashed #fff;outline-offset:2px}
+.hero{border-radius:26px;min-height:290px;position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,#1c4fc4,var(--ac) 60%,#18b6e8);box-shadow:0 0 30px var(--gl)}
+.hero h1{font:italic 700 56px/1 "Brush Script MT",cursive,Georgia,serif;margin:0;position:absolute;left:16px;bottom:44px;text-shadow:0 2px 14px #0009}
+.hero p{position:absolute;left:18px;bottom:14px;margin:0;font-size:13px;text-shadow:0 1px 8px #000a}
+.hero.sm{min-height:190px}.hero.sm h1{font:700 36px/1 system-ui;bottom:40px}
+.chip{display:inline-block;background:#fff;color:#1b2340;border-radius:8px;padding:2px 10px;font-weight:700;font-size:13px;position:absolute;left:14px;top:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:0;border-radius:18px;padding:16px 6px;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(135deg,#1c4fc4,var(--ac));box-shadow:0 0 18px var(--gl),inset 0 2px 4px #fff5}
+.pcard{border-radius:24px;padding:16px;background:linear-gradient(160deg,#1c4fc4,var(--ac));color:#fff;text-align:center;box-shadow:0 0 24px var(--gl)}
+.av{width:80px;height:80px;border-radius:50%;border:3px solid #fff;margin:0 auto 8px;display:grid;place-items:center;font-size:34px;position:relative;background-color:#ffffff33;box-shadow:0 0 18px var(--gl)}.av .cam{right:-8px;bottom:-8px;width:28px;height:28px}
+.btn{border:0;border-radius:16px;padding:11px 14px;font:inherit;color:var(--ink);cursor:pointer;background:linear-gradient(#f6f7fb,#cfd3e2);box-shadow:0 4px 0 #a9aec4,0 6px 10px #0003;display:inline-block;text-align:center}.btn:active{transform:translateY(3px)}
+:root[data-theme=dark] .btn{background:linear-gradient(#4a4f6e,#2a2e4a);color:#fff;box-shadow:0 4px 0 #14172a}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.inp{display:flex;gap:8px;margin-top:8px}input[type=text]{flex:1;min-width:0;border:0;border-radius:99px;padding:12px 16px;background:var(--bg);color:var(--ink);font:inherit;box-shadow:inset 2px 2px 6px #0002}
+.list{list-style:none;margin:0;padding:0}.list li{padding:10px 8px;border-radius:12px;display:flex;justify-content:space-between;gap:8px;cursor:pointer}.list li.p{background:var(--bg);box-shadow:0 0 12px var(--gl)}
+.frost{background:#ffffff55;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #fff9;border-radius:22px;padding:12px}
+.chatp{position:relative;height:72vh;min-height:520px;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:8px;background-color:#e6e8f2;box-shadow:0 0 28px var(--gl)}
+.cav{position:absolute;top:10px;left:10px;width:62px;height:62px;border-radius:50%;border:3px solid #fff;font-size:28px;cursor:pointer;box-shadow:0 0 18px var(--gl);background-color:#ffffffaa;z-index:3;padding:0}
+.chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.m{max-width:80%;padding:9px 13px;border-radius:18px;word-wrap:break-word}.m.u{align-self:flex-end;background:var(--ac);color:#fff}.m.b{align-self:flex-start;background:#ffffffcc;color:#1b2340}
+.cinfo{color:#222}.cinfo b{font-size:20px}.star{color:#e6d21a}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opt{padding:8px 14px;border-radius:99px;border:2px solid #fff9;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(135deg,#1a3cff,#a855ff);box-shadow:inset 0 2px 4px #fff6,0 0 16px #8b5cffbb}
+.calp{position:relative;border-radius:28px;padding:14px;min-height:520px;background-color:#d8c3c4;background-image:radial-gradient(circle at 80% 70%,#b0122288,transparent 45%),radial-gradient(circle at 10% 20%,#7a0a1566,transparent 40%);box-shadow:0 0 30px #b0122299;overflow:hidden}
+.calbox{color:#4a0710;position:relative;z-index:2;margin-top:130px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal b{font-size:12px;opacity:.7}.cal span{padding:8px 0;border-radius:12px;cursor:pointer}
+.cal .t{background:#b01222;color:#fff;box-shadow:0 0 14px #ff2a4a}.cal .s{outline:2px solid #b01222}.cal .e{border-bottom:3px solid #b01222}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#stk{position:absolute;inset:0;z-index:3;pointer-events:none}.sk{position:absolute;pointer-events:auto;touch-action:none;filter:drop-shadow(0 0 5px #fff)}.sk.sel{outline:2px dashed #fff}
+.qrc{border-radius:28px;padding:14px;color:#fff;background-color:#6a1208;background-image:linear-gradient(160deg,#5a1208cc,#ff6a3cbb);box-shadow:0 0 34px #ff6a3c99}
+.qin{background:#00000055;border-color:#ffffff55}#qr{display:grid;place-items:center;padding:14px;background:#fff;border-radius:16px;width:fit-content;margin:12px auto;box-shadow:0 0 28px #fff9}
+.fds{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+.fd{position:relative;height:132px;cursor:pointer;filter:drop-shadow(0 8px 12px #0003)}
+.ft{position:absolute;inset:0 0 14px 0;border-radius:18px;background:var(--g)}
+.ff{position:absolute;left:0;right:0;bottom:0;top:36px;border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:#ffffffb0;border:1px solid #fff9;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;color:#1b2340}
+.fd.dk .ff{background:#0b0b10cc;color:#fff}
+.mus{background:#111;color:#fff;border-radius:28px;padding:16px;text-align:center;box-shadow:0 0 30px var(--mc);margin-bottom:14px}
+.mus small{color:var(--mc);letter-spacing:2px}
+.dw{position:relative;width:230px;height:230px;margin:26px auto}
+.ticks{position:absolute;inset:-16px;border-radius:50%;background:repeating-conic-gradient(var(--mc) 0 1.5deg,transparent 1.5deg 5deg);-webkit-mask:radial-gradient(circle closest-side,transparent 92%,#000 93%);mask:radial-gradient(circle closest-side,transparent 92%,#000 93%)}
+.disc{position:absolute;inset:0;border-radius:50%;border:6px solid #2a2a2a;box-shadow:0 0 40px var(--mc);background-color:#222;background-image:radial-gradient(circle,var(--mc) 0 22%,#222 23% 100%);animation:spin 3s linear infinite;animation-play-state:paused}
+.disc.ph{background-size:cover}.play{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
+.hole{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#111;border:3px solid var(--mc)}
+.bar{height:16px;border-radius:99px;background:#3a2a1a;cursor:pointer;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:var(--mc)}
+.mb{border:0;border-radius:50%;width:56px;height:56px;font-size:22px;cursor:pointer;color:#111;background:var(--mc);box-shadow:0 0 18px var(--mc)}
+.mus .btn{background:#2a2a2a;color:var(--mc);box-shadow:0 0 10px #0008;font-size:13px}
+#mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(94vw,520px);display:none;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:99px;background:#111e;color:#fff;box-shadow:0 0 20px var(--mc);z-index:19}
+.mth{width:40px;height:40px;border-radius:50%;background-color:var(--mc);animation:spin 3s linear infinite;animation-play-state:paused;cursor:pointer;flex:none}
+#mini span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#mini button{border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+#pip{position:fixed;right:10px;top:70px;width:230px;z-index:30;display:none;background:#111;border-radius:16px;padding:6px;box-shadow:0 0 24px var(--gl);touch-action:none}
+#pip div{display:flex;justify-content:space-between;color:#fff;font-size:12px;padding:2px 6px 6px}#pip video{width:100%;border-radius:10px}#pip button{border:0;background:none;color:#fff;cursor:pointer}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;padding:7px;border-radius:999px;width:min(94vw,520px);background:#ffffff66;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid #fff9;box-shadow:0 0 26px var(--gl),inset 0 2px 4px #fff8;z-index:20}
+:root[data-theme=dark] #dock{background:#1d2140aa}
+#dock button{flex:1;border:0;background:none;border-radius:99px;padding:6px 2px;font-size:19px;color:var(--ink);cursor:pointer}#dock small{display:block;font-size:10px}
+#dock button.on{background:linear-gradient(135deg,var(--ac),#a855ff);color:#fff;box-shadow:0 0 16px var(--gl)}
+.gl{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 18px;border-radius:999px;margin-bottom:10px;color:#fff;background:linear-gradient(135deg,#0b0d1a,#1d2250);border:2px solid #fff8;box-shadow:inset 0 3px 6px #fff4,inset 0 -10px 18px #18b6e844,0 10px 26px #2f6bff77}
+.gl:nth-of-type(2){box-shadow:inset 0 3px 6px #fff4,inset 0 -12px 20px #ff8a2a55,0 10px 26px #ff4fd877}
+.gl:nth-of-type(3){box-shadow:inset 0 3px 6px #fff4,inset 0 -12px 20px #3ddc8455,0 10px 26px #3ddc8477}
+.sw{width:70px;height:36px;border-radius:99px;position:relative;cursor:pointer;background:#ffffff22;border:1.5px solid #fff7;transition:.25s}
+.sw::after{content:"";position:absolute;top:3px;left:4px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d6dcff);transition:.25s;box-shadow:0 2px 8px #0008}
+.sw.on{background:linear-gradient(135deg,#1a3cff,#a855ff 60%,#ff4fd8);box-shadow:0 0 22px #a855ff}.sw.on::after{left:37px}
+.sk2{background:linear-gradient(#b4b5b9,#9c9da2);border-radius:26px;padding:18px;color:#222;margin-bottom:14px;box-shadow:inset 0 2px 6px #fff8,0 10px 24px #0004}.sk2 h2{color:#333}
+.knobwrap{display:grid;place-items:center;padding:10px}
+.knob{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c8ccdc);border:5px solid #1b2340;position:relative;touch-action:none;box-shadow:0 10px 24px #0004}
+.knob i{position:absolute;left:50%;top:8px;width:4px;height:24px;margin-left:-2px;background:#1b2340;border-radius:3px}
+.grille{height:27px;margin:8px 14px 6px;background:radial-gradient(circle,#3a3b40 2px,transparent 2.5px) 0 0/9px 9px;position:relative}
+.grille::before,.grille::after{content:"";position:absolute;top:10px;width:7px;height:7px;border-radius:50%;background:#18f0c8;box-shadow:0 0 10px #18f0c8}.grille::before{left:-12px}.grille::after{right:-12px}
+.g2{display:flex;justify-content:space-around;align-items:flex-end;margin:16px 0;text-align:center;font-size:11px}
+.ring{width:66px;height:66px;border-radius:50%;border:0;padding:0;cursor:pointer;background:linear-gradient(#e9eaee,#8d8f98);box-shadow:0 5px 10px #0005,inset 0 2px 3px #fff;position:relative;font-size:28px;color:#333}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#f7f7f9,#a9abb4);box-shadow:inset 0 -3px 5px #0003}.ring span{position:relative}.ring:active{transform:translateY(3px)}
+.ld{width:8px;height:8px;border-radius:50%;background:#3a3a3a;margin:0 auto 6px}.ld.l{background:#18f0c8;box-shadow:0 0 10px #18f0c8}
+.ms{display:flex;background:#2b2c30;border-radius:8px;padding:4px;gap:4px}.ms button{width:54px;height:54px;border:0;border-radius:6px;background:#3d3f45;position:relative;cursor:pointer;box-shadow:inset 0 2px 4px #000}
+.ms button::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#222}.ms button.lit::before{background:#18f0c8;box-shadow:0 0 12px #18f0c8}
+.pw{width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(#f2f2f4,#8f919a);padding:0;box-shadow:0 8px 16px #0006;position:relative}
+.pw::before{content:"⏻";position:absolute;inset:12px;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#ffd0d0;background:radial-gradient(circle at 40% 30%,#ff5252,#a30d0d);box-shadow:inset 0 -4px 8px #0006}.pw:active{transform:translateY(4px)}
+.tr{display:flex;background:#2b2c30;border-radius:8px;padding:4px;gap:3px}.tr button{flex:1;height:50px;border:0;border-radius:5px;cursor:pointer;font-size:16px;background:linear-gradient(#d4d5da,#8e9098);color:#222;box-shadow:inset 0 2px 3px #fff9,inset 0 -3px 5px #0004}.tr button.rd{background:linear-gradient(#ff6a6a,#b01212);color:#fff}
+svg text{fill:var(--mut);font-size:10px}
+.stt{display:flex;gap:10px}.stt div{flex:1;background:#ffffffee;color:#4a5578;border-radius:12px;padding:10px;text-align:center;font:italic 700 24px system-ui}.stt small{display:block;font:12px system-ui}
+#vw{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:50}#vw img{max-width:100%;max-height:100%}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#0002}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:170px;background:#000c;color:#fff;padding:10px 16px;border-radius:99px;z-index:60;font-size:13px}
+</style></head><body>
+<div id="top"><span>✨ मेरा हब</span><button id="ed">✏️ एडिट</button></div>
+<main>
+<section class="tab on" id="t0"><div id="hm">
+ <div class="blk" data-b="hero"><div class="hero ph" data-img="home">🌸<h1 data-t="hn">Ichika</h1><p data-t="hb">अपनी लाइन यहाँ लिखें</p><button class="cam" data-k="home">📷</button></div></div>
+ <div class="blk" data-b="tiles"><div class="tiles"><button class="tile" data-go="5">👤<br>प्रोफाइल</button><button class="tile" data-go="6">📅<br>कैलेंडर</button><button class="tile" data-go="7">🔳<br>QR</button><button class="tile" data-go="3">🖼<br>गैलरी/फाइल</button></div></div>
+ <div class="blk" data-b="pc"><div class="pcard"><div class="av ph" data-img="prof">🙂<button class="cam" data-k="prof">📷</button></div><b data-t="pn">मेरा नाम</b><div style="font-size:13px;opacity:.9" data-t="pb">अपनी बायो यहाँ</div></div></div>
+ <div class="blk" data-b="info"><div class="card"><h2>जानकारी</h2><div class="mut" id="stat">0 फाइलें</div></div></div>
+</div></section>
+
+<section class="tab" id="t1"><div class="chatp ph" data-img="chat" id="cp">
+ <button class="cav ph" data-go="5" data-img="prof">🙂</button><button class="cam" data-k="chat" style="top:10px;right:10px;bottom:auto">📷</button>
+ <div class="chat" id="chat"></div>
+ <div class="opts"><button class="opt">अभी समय क्या है</button><button class="opt">आज की तारीख</button><button class="opt">गाना चलाओ</button></div>
+ <div class="frost cinfo"><small class="mut">AI साथी</small><br><b data-t="cn">नाम</b> <span class="star">★★★★</span><div style="font-size:13px" data-t="cb">यहाँ छोटी बायो लिखें</div></div>
+ <div class="inp frost" style="margin:0"><input type="text" id="ci" placeholder="कुछ लिखिए…"><button class="btn" id="cs">भेजें</button></div>
+</div></section>
+
+<section class="tab" id="t2"><div class="mus"><small>04 · MUSIC</small>
+ <div class="dw"><div class="ticks"></div><div class="disc" id="disc"><div class="hole"></div></div></div>
+ <div id="mt" style="font-weight:700">कोई गाना नहीं चुना</div>
+ <div class="bar" id="bar"><i id="bi"></i></div>
+ <div style="display:flex;gap:18px;justify-content:center;margin:12px 0"><button class="mb" id="mp">⏮</button><button class="mb" id="mq">▶</button><button class="mb" id="mn">⏭</button></div>
+ <div class="row"><label class="btn">🎵 गाने जोड़ें<input type="file" accept="audio/*" multiple id="mf" hidden></label><label class="btn">🖼 कवर फोटो<input type="file" accept="image/*" id="cvf" hidden></label></div></div>
+ <div class="card"><h2>प्लेलिस्ट</h2><ul class="list" id="ml"><li class="mut">अभी कोई गाना नहीं</li></ul></div></section>
+
+<section class="tab" id="t3">
+ <div class="fds">
+  <div class="fd" data-f="a" style="--g:linear-gradient(135deg,#ff6a3c,#2f6bff)"><div class="ft"></div><div class="ff"><b>म्यूज़िक</b><span class="mut" id="n_a">0</span></div></div>
+  <div class="fd dk" data-f="v" style="--g:linear-gradient(135deg,#e2432a,#0f4c5c)"><div class="ft"></div><div class="ff"><b>वीडियो</b><span id="n_v" style="opacity:.7">0</span></div></div>
+  <div class="fd" data-f="i" style="--g:linear-gradient(135deg,#ff9ad5,#8ab4ff)"><div class="ft"></div><div class="ff"><b>फोटो</b><span class="mut" id="n_i">0</span></div></div>
+  <div class="fd" data-f="o" style="--g:linear-gradient(135deg,#7a5cff,#e0525a)"><div class="ft"></div><div class="ff"><b>आर्काइव</b><span class="mut" id="n_o">0</span></div></div></div>
+ <div class="card"><div class="row"><label class="btn">📂 फाइलें चुनें<input type="file" multiple id="ff" hidden></label><label class="btn">🗂 फोल्डर चुनें<input type="file" webkitdirectory multiple id="fd" hidden></label></div>
+ <p class="mut">ब्राउज़र के नियम से फोन का स्टोरेज अपने-आप नहीं खुलता। जो चुनेंगे वही दिखेगा।</p></div>
+ <div class="card" id="phc" style="display:none"><h2>📱 फोन का स्टोरेज</h2><div class="row"><button class="btn" id="phb">गैलरी/गाने/वीडियो जोड़ें</button><button class="btn" id="phs">सारी फाइलें खोलें</button></div><div class="mut" id="pst" style="margin-top:8px"></div><div class="inp" style="margin:8px 0;align-items:center"><button class="btn" id="pup">⬆️</button><span class="mut" id="ppt" style="flex:1;word-break:break-all"></span></div><ul class="list" id="pls"></ul></div>
+ <div class="card"><h2 id="fh">फोल्डर खोलिए</h2><ul class="list" id="fl"></ul></div></section>
+
+<section class="tab" id="t4">
+ <div class="card"><h2>स्विच</h2><div class="gl">डार्क मोड<div class="sw" id="s1"></div></div><div class="gl">लूप प्ले<div class="sw on" id="s2"></div></div><div class="gl">गाने से रंग<div class="sw on" id="s3"></div></div>
+  <div class="inp" style="align-items:center">मुख्य रंग <input type="color" id="ac" value="#2f6bff" style="width:56px;height:38px;border:0;background:none"></div></div>
+ <div class="card"><h2>🚀 अपग्रेड सूची (संस्करण 2.0)</h2><div id="up"></div><p class="mut">जो चाहिए उस पर टिक कीजिए और स्क्रीनशॉट मुझे भेजिए।</p></div>
+ <div class="sk2"><h2>कंट्रोल</h2>
+  <div class="knobwrap"><div class="knob" id="kn"><i></i></div><div id="kv">आवाज़ 70%</div></div><div class="grille"></div>
+  <div class="g2"><div><div class="ld"></div><button class="ring" id="vm"><span>−</span></button><br>कम</div><div><div class="ld l"></div><button class="ring" id="vp"><span>+</span></button><br>ज़्यादा</div><div><div class="ms"><button id="b1"></button><button id="b2" class="lit"></button></div>मोनो &nbsp; &nbsp; स्टीरियो</div></div>
+  <div class="g2"><div><button class="pw" id="b3"></button><br>रीसेट</div></div>
+  <div class="tr"><button id="bp">⏮</button><button id="bb">⏪</button><button id="bq">⏯</button><button id="bf2">⏩</button><button id="br">⏭</button><button id="bs" class="rd">⏹</button></div></div></section>
+
+<section class="tab" id="t5"><div id="pr">
+ <div class="blk" data-b="ban"><div class="hero sm ph" data-img="ban"><span class="chip">Profile ★★★★★</span><h1 data-t="bn">नाम</h1><p data-t="bt">टाइटल / टैगलाइन</p><button class="cam" data-k="ban">📷</button></div></div>
+ <div class="blk" data-b="pi"><div class="card" style="text-align:center"><div class="av ph" data-img="prof" style="border-color:var(--ac)">🙂<button class="cam" data-k="prof">📷</button></div><b data-t="pn">मेरा नाम</b><div class="mut" data-t="pb">अपनी बायो यहाँ</div></div></div>
+ <div class="blk" data-b="sk"><div class="tiles" style="grid-template-columns:repeat(3,1fr)"><button class="tile" data-go="1">💬<br>चैट</button><button class="tile" data-go="2">🎵<br>संगीत</button><button class="tile" data-go="3">📁<br>फाइल</button></div></div>
+ <div class="blk" data-b="ch"><div class="card"><h2>स्टेटिस्टिक</h2><svg viewBox="0 0 300 110" width="100%"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity=".5"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient></defs><path d="M10 80 C50 90 70 40 110 55 S170 85 210 45 S270 20 290 18 V100 H10Z" fill="url(#g)"/><path d="M10 80 C50 90 70 40 110 55 S170 85 210 45 S270 20 290 18" fill="none" stroke="#2f6bff" stroke-width="3"/></svg></div></div>
+ <div class="blk" data-b="st"><div class="pcard"><h2>टैलेंट</h2><div class="stt"><div id="c1">0<small>फाइलें</small></div><div id="c2">0<small>गाने</small></div></div></div></div>
+</div></section>
+
+<section class="tab" id="t6"><div class="calp ph" data-img="cal"><button class="cam" data-k="cal" style="top:10px;right:10px;bottom:auto">📷</button>
+ <div class="frost calbox"><div class="nav"><button class="btn" id="pv">◀</button><b id="mtl"></b><button class="btn" id="nx">▶</button></div><div class="cal" id="cal"></div><div class="mut" id="dt" style="margin-top:8px;color:#4a0710">दिन चुनें</div><ul class="list" id="el"></ul></div><div id="stk"></div></div>
+ <div class="card"><div class="inp" style="margin:0 0 10px"><input type="text" id="ev" placeholder="चुने दिन का इवेंट"><button class="btn" id="ea">जोड़ें</button></div>
+ <div class="row"><label class="btn">🏷 स्टिकर जोड़ें<input type="file" accept="image/*" id="sf" hidden></label><button class="btn" id="sb">बड़ा</button><button class="btn" id="ss">छोटा</button><button class="btn" id="sd">हटाएँ</button></div><p class="mut">स्टिकर को उँगली से खींचिए। बड़ा/छोटा/हटाने के लिए पहले उस पर टैप करें।</p></div></section>
+
+<section class="tab" id="t7"><div class="qrc ph" data-img="qr"><button class="cam" data-k="qr" style="top:10px;right:10px;bottom:auto">📷</button>
+ <div class="frost qin" style="margin-top:80px"><h2 data-t="qn">Peach Blossom</h2><div class="inp"><input type="text" id="qt" value="https://claude.ai"><button class="btn" id="qb">बनाएँ</button></div><div id="qr"></div></div></div></section>
+</main>
+<div id="mini"><div class="mth ph" id="mth"></div><span id="mtt">—</span><button id="mq2">▶</button></div>
+<div id="pip"><div><span>⠿ खींचें</span><button id="px">✕</button></div><video id="vi" controls playsinline></video></div>
+<div id="vw" onclick="this.style.display='none'"><img id="vwi"></div><audio id="au"></audio>
+<nav id="dock"></nav>
+<script>
+const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+let S={};try{S=JSON.parse(localStorage.getItem("hub2")||"{}")}catch(e){}
+["img","t","ord","ev","cov"].forEach(k=>S[k]=S[k]||{});S.stk=S.stk||[];
+const save=()=>{try{localStorage.setItem("hub2",JSON.stringify(S))}catch(e){}};
+R.dataset.theme=S.dark?"dark":"light";
+// nav
+const tabs=[["🏠","होम",0],["💬","चैट",1],["🎵","संगीत",2],["📁","फाइल",3],["⚙️","सेटिंग",4]];
+tabs.forEach(t=>{const b=document.createElement("button");b.innerHTML=t[0]+"<small>"+t[1]+"</small>";b.onclick=()=>go(t[2]);$("dock").appendChild(b)});
+function go(i){$$(".tab").forEach((e,k)=>e.classList.toggle("on",k==i));[...$("dock").children].forEach((e,k)=>e.classList.toggle("on",k==i));if(i==7&&!$("qr").innerHTML)mkqr();$("mini").style.display=cur>=0&&i!=2?"flex":"none";scrollTo(0,0);document.querySelector("main").scrollTop=0}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!e.target.closest(".cam"))go(+b.dataset.go)});
+// accent
+function setAc(c){R.style.setProperty("--ac",c);R.style.setProperty("--gl",c+"aa")}
+setAc(S.ac||"#2f6bff");$("ac").value=S.ac||"#2f6bff";$("ac").oninput=e=>{S.ac=e.target.value;setAc(S.ac);save()};
+// images
+function shrink(f,max,type,cb){const im=new Image();im.onload=()=>{const r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL(type,.78));URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)}
+const fi=document.createElement("input");fi.type="file";fi.accept="image/*";let pk=null;
+fi.onchange=()=>{const f=fi.files[0];if(f&&pk)shrink(f,700,"image/jpeg",d=>{S.img[pk]=d;save();applyImgs()});fi.value=""};
+document.addEventListener("click",e=>{const b=e.target.closest(".cam");if(b){pk=b.dataset.k;fi.click()}});
+function applyImgs(){$$("[data-img]").forEach(el=>{const d=S.img[el.dataset.img];if(d){el.style.backgroundImage="url("+d+")";el.classList.add("ph");const t=el.firstChild;if(t&&t.nodeType==3)t.textContent=""}});setDisc()}
+// editable texts
+$$("[data-t]").forEach(el=>{const k=el.dataset.t;if(S.t[k])el.textContent=S.t[k];el.onblur=()=>{$$('[data-t="'+k+'"]').forEach(x=>x.textContent=el.textContent);S.t[k]=el.textContent;save()}});
+function setEdit(on){document.body.classList.toggle("edit",on);$$("[data-t]").forEach(e=>e.contentEditable=on)}
+$("ed").onclick=()=>setEdit(!document.body.classList.contains("edit"));
+// reorder blocks
+function mv(b,d){const c=b.parentNode,s=d<0?b.previousElementSibling:b.nextElementSibling;if(!s)return;d<0?c.insertBefore(b,s):c.insertBefore(s,b);S.ord[c.id]=[...c.children].map(x=>x.dataset.b);save()}
+["hm","pr"].forEach(id=>{const c=$(id);(S.ord[id]||[]).forEach(k=>{const b=c.querySelector('[data-b="'+k+'"]');b&&c.appendChild(b)});$$("#"+id+">.blk").forEach(b=>{const m=document.createElement("div");m.className="mv";m.innerHTML="<button>▲</button><button>▼</button>";m.children[0].onclick=()=>mv(b,-1);m.children[1].onclick=()=>mv(b,1);b.appendChild(m)})});
+// chat
+const chat=$("chat");function say(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=1e9}
+say("नमस्ते! मैं आपका सहायक हूँ। कुछ पूछिए।","b");
+function reply(q){if(/समय|time/i.test(q))return"अभी "+new Date().toLocaleTimeString("hi-IN");if(/तारीख|date/i.test(q))return"आज "+new Date().toLocaleDateString("hi-IN",{dateStyle:"full"});if(/गाना|music|संगीत/i.test(q))return"संगीत टैब में गाने जोड़िए, मैं चला दूँगा।";if(/नमस्ते|hi|hello/i.test(q))return"नमस्ते! कैसे मदद करूँ?";return"समझ गया: “"+q+"”। असली AI जुड़ने पर पूरा जवाब दूँगा।"}
+function send(){const v=$("ci").value.trim();if(!v)return;say(v,"u");$("ci").value="";setTimeout(()=>say(reply(v),"b"),400)}
+$("cs").onclick=send;$("ci").onkeydown=e=>{if(e.key==="Enter")send()};
+$$(".opt").forEach(b=>b.onclick=()=>{$("ci").value=b.textContent;send();if(/गाना/.test(b.textContent))go(2)});
+// calendar
+const now=new Date();let Y=now.getFullYear(),M=now.getMonth(),sel=null,ssel=-1;
+const mn=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+function draw(){$("mtl").textContent=mn[M]+" "+Y;const c=$("cal");c.innerHTML="";["र","सो","मं","बु","गु","शु","श"].forEach(d=>c.insertAdjacentHTML("beforeend","<b>"+d+"</b>"));
+ for(let i=0;i<new Date(Y,M,1).getDay();i++)c.appendChild(document.createElement("i"));
+ for(let d=1;d<=new Date(Y,M+1,0).getDate();d++){const k=Y+"-"+(M+1)+"-"+d,s=document.createElement("span");s.textContent=d;if(Y==now.getFullYear()&&M==now.getMonth()&&d==now.getDate())s.className="t";if((S.ev[k]||[]).length)s.classList.add("e");if(sel==k)s.classList.add("s");s.onclick=()=>{sel=k;draw();evl()};c.appendChild(s)}}
+function evl(){$("dt").textContent=sel?sel.split("-").reverse().join("/"):"दिन चुनें";const l=$("el");l.innerHTML="";(S.ev[sel]||[]).forEach((t,i)=>{const li=document.createElement("li");li.innerHTML="<span></span><span>🗑</span>";li.firstChild.textContent=t;li.lastChild.onclick=()=>{S.ev[sel].splice(i,1);save();draw();evl()};l.appendChild(li)})}
+$("pv").onclick=()=>{M--;if(M<0){M=11;Y--}draw()};$("nx").onclick=()=>{M++;if(M>11){M=0;Y++}draw()};
+$("ea").onclick=()=>{const v=$("ev").value.trim();if(!sel||!v)return;(S.ev[sel]=S.ev[sel]||[]).push(v);save();$("ev").value="";draw();evl()};draw();
+// stickers
+function dstk(){const l=$("stk");l.innerHTML="";S.stk.forEach((s,i)=>{const d=document.createElement("img");d.src=s.d;d.className="sk"+(i==ssel?" sel":"");d.style.cssText="left:"+s.x+"%;top:"+s.y+"%;width:"+s.w+"px";d.draggable=false;
+ d.onpointerdown=e=>{e.preventDefault();ssel=i;$$("#stk .sk").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");d.setPointerCapture(e.pointerId);const r=l.getBoundingClientRect(),gx=e.clientX-r.left-d.offsetLeft,gy=e.clientY-r.top-d.offsetTop;
+  d.onpointermove=v=>{s.x=Math.max(0,Math.min(90,(v.clientX-r.left-gx)/r.width*100));s.y=Math.max(0,Math.min(90,(v.clientY-r.top-gy)/r.height*100));d.style.left=s.x+"%";d.style.top=s.y+"%"};d.onpointerup=()=>{d.onpointermove=null;save()}};l.appendChild(d)})}
+$("sf").onchange=e=>{const f=e.target.files[0];if(f)shrink(f,220,"image/png",d=>{S.stk.push({d,x:40,y:55,w:90});ssel=S.stk.length-1;save();dstk()});e.target.value=""};
+$("sb").onclick=()=>{if(S.stk[ssel]){S.stk[ssel].w+=20;save();dstk()}};$("ss").onclick=()=>{if(S.stk[ssel]){S.stk[ssel].w=Math.max(30,S.stk[ssel].w-20);save();dstk()}};$("sd").onclick=()=>{if(S.stk[ssel]){S.stk.splice(ssel,1);ssel=-1;save();dstk()}};dstk();
+// qr
+function mkqr(){const q=$("qr");q.innerHTML="";if(window.QRCode)new QRCode(q,{text:$("qt").value||" ",width:200,height:200});else q.textContent="QR लोड नहीं हुआ"}$("qb").onclick=mkqr;
+// files & music
+const au=$("au"),vi=$("vi"),pip=$("pip");let files=[],tr=[],cur=-1,fk=null;
+const kind=f=>f.type.startsWith("audio")?"a":f.type.startsWith("video")?"v":f.type.startsWith("image")?"i":"o";const fmt=b=>b>1e6?(b/1e6).toFixed(1)+" MB":Math.ceil(b/1e3)+" KB";
+function lst(el,arr,fn){el.innerHTML="";arr.forEach((f,i)=>{const li=document.createElement("li");li.innerHTML="<span></span><span class=mut></span>";li.firstChild.textContent=f.name;li.lastChild.textContent=fmt(f.size);li.onclick=()=>fn(f,i);el.appendChild(li)})}
+function render(){tr=files.filter(f=>kind(f)=="a");["a","v","i","o"].forEach(k=>$("n_"+k).textContent=files.filter(f=>kind(f)==k).length);
+ lst($("ml"),tr,(f,i)=>playT(i));$$("#ml li").forEach((l,i)=>l.classList.toggle("p",i==cur));if(!tr.length)$("ml").innerHTML="<li class=mut>अभी कोई गाना नहीं</li>";
+ $("stat").textContent=files.length+" फाइलें ("+fmt(files.reduce((a,f)=>a+f.size,0))+")";$("c1").firstChild.textContent=files.length;$("c2").firstChild.textContent=tr.length;if(fk)showF(fk)}
+function addF(fs){files.push(...fs);render()}
+$("ff").onchange=$("fd").onchange=$("mf").onchange=e=>{addF([...e.target.files]);e.target.value=""};
+$$(".fd").forEach(d=>d.onclick=()=>showF(d.dataset.f));
+const U=f=>f.url||URL.createObjectURL(f);
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
+function openF(f){const k=kind(f);if(k=="a"){if(tr.indexOf(f)<0){files.push(f);render()}playT(tr.indexOf(f))}else if(k=="v"){vi.src=U(f);pip.style.display="block";vi.play()}else if(k=="i"){$("vwi").src=U(f);$("vw").style.display="flex"}else toast("यह फाइल अभी ऐप में नहीं खुलती")}
+function showF(k){fk=k;$("fh").textContent=$('[data-f="'+k+'"] b').textContent;const a=files.filter(f=>kind(f)==k),l=$("fl");if(k=="i"&&a.some(f=>f.th)){l.innerHTML="";const g=document.createElement("div");g.className="gal";a.slice(0,300).forEach(f=>{const im=document.createElement("img");im.loading="lazy";im.src=f.th||U(f);im.onclick=()=>openF(f);g.appendChild(im)});l.appendChild(g);return}lst(l,a,openF);if(!a.length)l.innerHTML="<li class=mut>खाली</li>"}
+function mc(c){R.style.setProperty("--mc",c);if(S.auto!==false)setAc(c)}
+function domc(d){const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=1;const x=c.getContext("2d");x.drawImage(im,0,0,1,1);const p=x.getImageData(0,0,1,1).data;mc("#"+[p[0],p[1],p[2]].map(v=>v.toString(16).padStart(2,"0")).join(""))};im.src=d}
+function setDisc(){const f=tr[cur],d=f&&S.cov[f.name];[$("disc"),$("mth")].forEach(e=>{e.style.backgroundImage=d?"url("+d+")":"";e.classList.toggle("ph",!!d)});if(d)domc(d);else if(cur>=0){R.style.setProperty("--mc","#ee7a1a");if(S.auto!==false)setAc(S.ac||"#2f6bff")}}
+function playT(i){if(i<0||i>=tr.length)return;cur=i;au.src=U(tr[i]);au.play();$("mt").textContent=$("mtt").textContent=tr[i].name;setDisc();$$("#ml li").forEach((l,k)=>l.classList.toggle("p",k==i))}
+const ps=p=>{[$("disc"),$("mth")].forEach(e=>e.classList.toggle("play",p));$("mq").textContent=$("mq2").textContent=p?"⏸":"▶"};
+au.onplay=()=>ps(true);au.onpause=()=>ps(false);au.ontimeupdate=()=>{$("bi").style.width=(au.duration?au.currentTime/au.duration*100:0)+"%"};
+au.onended=()=>{if(cur<tr.length-1)playT(cur+1);else if($("s2").classList.contains("on"))playT(0)};
+$("bar").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
+$("mq").onclick=$("mq2").onclick=()=>au.paused?au.play():au.pause();$("mp").onclick=()=>playT(cur-1);$("mn").onclick=()=>playT(cur+1);$("mth").onclick=()=>go(2);
+$("cvf").onchange=e=>{const f=e.target.files[0];if(f&&tr[cur])shrink(f,400,"image/jpeg",d=>{S.cov[tr[cur].name]=d;save();setDisc()});e.target.value=""};
+// pip
+$("px").onclick=()=>{vi.pause();pip.style.display="none"};let pd=null;
+pip.onpointerdown=e=>{if(e.target.tagName=="VIDEO"||e.target.tagName=="BUTTON")return;pd=[e.clientX-pip.offsetLeft,e.clientY-pip.offsetTop];pip.setPointerCapture(e.pointerId)};
+pip.onpointermove=e=>{if(pd){pip.style.left=e.clientX-pd[0]+"px";pip.style.top=e.clientY-pd[1]+"px";pip.style.right="auto"}};pip.onpointerup=()=>pd=null;
+// settings
+$("s1").classList.toggle("on",!!S.dark);$("s3").classList.toggle("on",S.auto!==false);
+$("s1").onclick=function(){this.classList.toggle("on");S.dark=this.classList.contains("on");R.dataset.theme=S.dark?"dark":"light";save()};
+$("s2").onclick=function(){this.classList.toggle("on")};
+$("s3").onclick=function(){this.classList.toggle("on");S.auto=this.classList.contains("on");save();if(!S.auto)setAc(S.ac||"#2f6bff");else setDisc()};
+$("b1").onclick=()=>{$("b1").classList.add("lit");$("b2").classList.remove("lit")};$("b2").onclick=()=>{$("b2").classList.add("lit");$("b1").classList.remove("lit")};
+const act=()=>vi.src&&!vi.paused?vi:au;
+$("bp").onclick=()=>playT(cur-1);$("br").onclick=()=>playT(cur+1);$("bq").onclick=()=>{const m=act();m.paused?m.play():m.pause()};
+$("bb").onclick=()=>{act().currentTime-=10};$("bf2").onclick=()=>{act().currentTime+=10};$("bs").onclick=()=>{au.pause();au.currentTime=0;vi.pause()};
+let vol=70;function setv(){$("kn").style.transform="rotate("+((vol-50)*2.7)+"deg)";$("kv").textContent="आवाज़ "+vol+"%";au.volume=vi.volume=vol/100}setv();
+$("vm").onclick=()=>{vol=Math.max(0,vol-5);setv()};$("vp").onclick=()=>{vol=Math.min(100,vol+5);setv()};$("b3").onclick=()=>{vol=70;setv();au.pause();vi.pause()};
+let drag=null;$("kn").onpointerdown=e=>{drag=e.clientY;$("kn").setPointerCapture(e.pointerId)};
+$("kn").onpointermove=e=>{if(drag===null)return;vol=Math.max(0,Math.min(100,vol+Math.round((drag-e.clientY)/2)));drag=e.clientY;setv()};$("kn").onpointerup=()=>drag=null;
+const AN=window.Android;
+if(AN){const o1=au.onplay,o2=au.onpause;au.onplay=()=>{o1&&o1();AN.keepAlive(true)};au.onpause=()=>{o2&&o2();AN.keepAlive(false)};vi.addEventListener("play",()=>AN.keepAlive(true));vi.addEventListener("pause",()=>{if(au.paused)AN.keepAlive(false)});
+ $("phc").style.display="block";const EXT={mp3:"audio",m4a:"audio",aac:"audio",wav:"audio",ogg:"audio",flac:"audio",opus:"audio",mp4:"video",mkv:"video",webm:"video","3gp":"video",mov:"video",jpg:"image",jpeg:"image",png:"image",gif:"image",webp:"image",bmp:"image"};
+ const FU=p=>"https://myhub.local/f?p="+encodeURIComponent(p),seen=new Set(),root=AN.rootPath();let cp=root;
+ const mk=(p,n,s)=>{const t=EXT[(n.split(".").pop()||"").toLowerCase()]||"application/x",f={name:n,size:s,type:t,url:FU(p)};if(t=="image")f.th=FU(p)+"&t=1";return f};
+ const st=()=>{$("pst").textContent=AN.hasAll()?"सारा स्टोरेज जुड़ा है ✅":"गैलरी/गाने/वीडियो जुड़ सकते हैं। सारी फाइलों के लिए इजाज़त चाहिए।"};st();document.addEventListener("visibilitychange",st);
+ $("phb").onclick=()=>{["i","v","a"].forEach(k=>JSON.parse(AN.media(k,3000)).forEach(m=>{if(!m.p||seen.has(m.p))return;seen.add(m.p);files.push(mk(m.p,m.n||"फाइल",m.s))}));render();toast(files.length+" फाइलें जुड़ीं")};
+ const ls=p=>{cp=p;$("ppt").textContent=p;const a=JSON.parse(AN.ls(p)),l=$("pls");l.innerHTML="";a.forEach(x=>{const li=document.createElement("li");li.innerHTML="<span></span><span class=mut></span>";li.firstChild.textContent=(x.d?"📁 ":"📄 ")+x.n;li.lastChild.textContent=x.d?"":fmt(x.s);li.onclick=()=>x.d?ls(x.p):openF(mk(x.p,x.n,x.s));l.appendChild(li)});if(!a.length)l.innerHTML="<li class=mut>खाली है, या इजाज़त नहीं मिली</li>"};
+ $("pup").onclick=()=>{if(cp.length>root.length)ls(cp.substring(0,cp.lastIndexOf("/")))};
+ $("phs").onclick=()=>{if(!AN.hasAll()){AN.askAll();toast("इजाज़त चालू करके वापस आइए");return}ls(root)}}
+const UP=[["✅ फोन की गैलरी, गाने, वीडियो अपने-आप",1],["✅ पूरे स्टोरेज का फाइल ब्राउज़र",1],["✅ बैकग्राउंड म्यूज़िक",1],["असली AI चैट (इंटरनेट)"],["फोन का कैलेंडर जोड़ना"],["वीडियो के थंबनेल"],["गाने की कवर फोटो अपने-आप"],["लॉक-स्क्रीन प्ले/पॉज़ बटन"],["अपना आइकन और ऐप का नाम"],["फोटो ज़ूम और स्लाइडशो"],["फाइल कॉपी/डिलीट/शेयर"],["सर्च (फाइल, गाने, फोटो)"],["फिंगरप्रिंट/पासकोड लॉक"],["बैकअप और रीस्टोर"],["होम-स्क्रीन विजेट"],["और थीम पैक"]];
+S.up=S.up||{};UP.forEach((u,i)=>{const l=document.createElement("label");l.style.cssText="display:block;padding:6px 0";if(u[1]){l.textContent=u[0]}else{const c=document.createElement("input");c.type="checkbox";c.checked=!!S.up[i];c.onchange=()=>{S.up[i]=c.checked;save()};l.append(c," "+u[0])}$("up").appendChild(l)});
+applyImgs();go(0);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body></html>
